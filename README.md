@@ -132,7 +132,9 @@ python -m worker.agent --server [http://127.0.0.1:8000](http://127.0.0.1:8000) -
 
 يقوم السكربت التالي بتنزيل نماذج Face Mesh والتحقق من سلامتها:
 
+```bash
 python scripts/download_face_mesh_models.py
+```
 
 ملفات ONNX الكبيرة لا تُرفع إلى Git ضمن المستودع، بل تُنزّل محلياً عند الحاجة.
 
