@@ -6,19 +6,19 @@
 
 ## المتطلبات
 
-Android مع Termux، أو بيئة Python متوافقة.
+- Android مع Termux، أو بيئة Python متوافقة.
 
-Python.
+- Python.
 
-Git.
+- Git.
 
-NumPy.
+- NumPy.
 
-Pillow.
+- Pillow.
 
-ONNX Runtime.
+- ONNX Runtime.
 
-اتصال بالإنترنت عند تنزيل نماذج Face Mesh لأول مرة.
+- اتصال بالإنترنت عند تنزيل نماذج Face Mesh لأول مرة.
 
 الإصدارات المختبرة في بيئة Termux الحالية:
 
