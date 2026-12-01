@@ -54,7 +54,9 @@ chmod +x setup.sh
 
 من مجلد المشروع:
 
+```bash
 python -m server.main
+```
 
 الخادم يعمل افتراضياً على:
 
