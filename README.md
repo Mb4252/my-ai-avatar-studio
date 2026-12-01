@@ -34,7 +34,8 @@
 
 استنسخ المستودع مع الوحدات الفرعية:
 
-git clone --recurse-submodules https://github.com/Mb4252/my-ai-avatar-studio.git
+```bash
+git clone --recurse-submodules [https://github.com/Mb4252/my-ai-avatar-studio.git](https://github.com/Mb4252/my-ai-avatar-studio.git)
 cd my-ai-avatar-studio
 
 شغّل سكربت الإعداد:
@@ -54,17 +55,17 @@ python -m server.main
 
 الخادم يعمل افتراضياً على:
 
-"http://127.0.0.1:8000"
+"[http://127.0.0.1:8000](http://127.0.0.1:8000)"
 
 يمكن اختبار حالة الخادم من Termux:
 
-curl http://127.0.0.1:8000/health
+curl [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health)
 
 ## تشغيل العامل Worker
 
 في جلسة Termux أخرى، ومن داخل مجلد المشروع:
 
-python -m worker.agent --server http://127.0.0.1:8000 --name realme-c55-worker
+python -m worker.agent --server [http://127.0.0.1:8000](http://127.0.0.1:8000) --name realme-c55-worker
 
 العامل يتصل بالخادم لتنفيذ المهام المدعومة.
 
@@ -134,7 +135,7 @@ python scripts/download_face_mesh_models.py
 
 ## المستودع
 
-"GitHub - My AI Avatar Studio" (https://github.com/Mb4252/my-ai-avatar-studio)
+"GitHub - My AI Avatar Studio" ([https://github.com/Mb4252/my-ai-avatar-studio](https://github.com/Mb4252/my-ai-avatar-studio))
 
 ## الترخيص
 
