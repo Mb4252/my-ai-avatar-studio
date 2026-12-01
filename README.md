@@ -41,8 +41,10 @@ cd my-ai-avatar-studio
 
 شغّل سكربت الإعداد:
 
+```bash
 chmod +x setup.sh
 ./setup.sh
+```
 
 يقوم السكربت بفحص المكتبات المطلوبة، والتحقق من وحدة Face Mesh، وتنزيل نماذج ONNX والتحقق منها، ثم اختبار استيراد أدوات Face Mesh.
 
