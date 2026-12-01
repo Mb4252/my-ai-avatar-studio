@@ -70,7 +70,9 @@ curl http://127.0.0.1:8000/health
 
 في جلسة Termux أخرى، ومن داخل مجلد المشروع:
 
-python -m worker.agent --server http://127.0.0.1:8000 --name realme-c55-worker
+```bash
+python -m worker.agent --server [http://127.0.0.1:8000](http://127.0.0.1:8000) --name realme-c55-worker
+```
 
 العامل يتصل بالخادم لتنفيذ المهام المدعومة.
 
