@@ -1,0 +1,3 @@
+[submodule "tools/mediapipe-face-mesh-onnx"]
+	path = tools/mediapipe-face-mesh-onnx
+	url = https://github.com/Mb4252/-mediapipe-face-mesh-onnx.git
