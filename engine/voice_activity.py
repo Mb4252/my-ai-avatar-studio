@@ -1,4 +1,3 @@
-
 from engine.audio_features import extract_audio_features
 
 
@@ -9,7 +8,7 @@ def detect_voice_activity(
     min_silence_ms=200,
     merge_gap_ms=120
 ):
-    """اكتشاف الكلام والصمت مع دمج الفجوات القصيرة."""
+    """اكتشاف الكلام والصمت وتنقية المقاطع القصيرة."""
 
     if min_speech_ms < 0 or min_silence_ms < 0:
         raise ValueError("المدد لا يمكن أن تكون سالبة")
@@ -26,70 +25,66 @@ def detect_voice_activity(
             "segments": [],
             "speech_duration_ms": 0,
             "silence_duration_ms": 0,
-            "total_duration_ms": 0
+            "total_duration_ms": 0,
+            "threshold_db": threshold_db,
+            "merge_gap_ms": merge_gap_ms
         }
 
-    # تحديد حالة كل إطار
     states = [
         frame["dbfs"] >= threshold_db
         for frame in features
     ]
 
-    # دمج الفجوات الصامتة القصيرة بين مقاطع الكلام
-    max_gap_frames = merge_gap_ms // frame_ms
-    index = 0
+    def get_runs(values):
+        runs = []
+        start = 0
+        current = values[0]
 
-    while index < len(states):
-        if states[index]:
-            index += 1
-            continue
+        for i in range(1, len(values)):
+            if values[i] != current:
+                runs.append((start, i, current))
+                start = i
+                current = values[i]
 
-        gap_start = index
+        runs.append((start, len(values), current))
+        return runs
 
-        while index < len(states) and not states[index]:
-            index += 1
+    # إزالة مقاطع الكلام الأقصر من الحد الأدنى
+    for start, end, is_speech in get_runs(states):
+        duration_ms = (end - start) * frame_ms
 
-        gap_length = index - gap_start
+        if is_speech and duration_ms < min_speech_ms:
+            for i in range(start, end):
+                states[i] = False
 
-        has_speech_before = gap_start > 0 and states[gap_start - 1]
-        has_speech_after = index < len(states) and states[index]
+    # دمج فترات الصمت القصيرة المحصورة بين مقطعين كلاميين
+    silence_limit = max(min_silence_ms, merge_gap_ms)
+
+    for start, end, is_speech in get_runs(states):
+        duration_ms = (end - start) * frame_ms
+
+        has_speech_before = start > 0 and states[start - 1]
+        has_speech_after = end < len(states) and states[end]
 
         if (
-            has_speech_before
+            not is_speech
+            and has_speech_before
             and has_speech_after
-            and gap_length <= max_gap_frames
+            and duration_ms < silence_limit
         ):
-            for position in range(gap_start, index):
-                states[position] = True
+            for i in range(start, end):
+                states[i] = True
 
-    # إنشاء المقاطع دون إسقاط أي إطار
+    # إنشاء المقاطع النهائية
     segments = []
-    start = 0
-    current_state = states[0]
 
-    for index in range(1, len(states)):
-        if states[index] != current_state:
-            duration = (index - start) * frame_ms
-
-            segments.append({
-                "type": "speech" if current_state else "silence",
-                "start_seconds": round(start * frame_ms / 1000, 3),
-                "end_seconds": round(index * frame_ms / 1000, 3),
-                "duration_ms": duration
-            })
-
-            start = index
-            current_state = states[index]
-
-    # إضافة المقطع الأخير
-    duration = (len(states) - start) * frame_ms
-
-    segments.append({
-        "type": "speech" if current_state else "silence",
-        "start_seconds": round(start * frame_ms / 1000, 3),
-        "end_seconds": round(len(states) * frame_ms / 1000, 3),
-        "duration_ms": duration
-    })
+    for start, end, is_speech in get_runs(states):
+        segments.append({
+            "type": "speech" if is_speech else "silence",
+            "start_seconds": round(start * frame_ms / 1000, 3),
+            "end_seconds": round(end * frame_ms / 1000, 3),
+            "duration_ms": (end - start) * frame_ms
+        })
 
     speech_ms = sum(
         s["duration_ms"] for s in segments
